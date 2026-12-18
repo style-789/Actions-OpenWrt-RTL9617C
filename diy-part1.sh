@@ -124,31 +124,6 @@ if ! grep -q 'src-git ipk_installer ' feeds.conf.default; then
 fi
 
 # ---------------------------------------------------------
-# Squishy Bird 游戏 feed（dhxdltx/luci-app-squishybird）
-# 顶层不是标准 feed 布局（仓库根有 tools/，包在 luci-app-squishybird/ 子目录），
-# 所以用 src-link。★ 必须指向仓库根，不能直接指向包目录：
-#   scripts/feeds 的 scan.mk 用 sed 's#/Makefile:.*##' 剥离包名，
-#   若 Makefile 直接位于 feed 根下，剥离后残留 "Makefile:..." 畸形串，
-#   导致 feeds/squishybird.index 生成失败（index missing），包不会被 install。
-#   Makefile 放在子目录（feeds/squishybird/luci-app-squishybird/Makefile）才能正确索引。
-# feed 名只能用 \w，下划线避免 scripts/feeds 解析 feeds.conf.default 报语法错。
-# ---------------------------------------------------------
-SQUISHY_FEED="${GITHUB_WORKSPACE:-$PWD}/squishybird-feed"
-if ! clone https://github.com/dhxdltx/luci-app-squishybird.git "$SQUISHY_FEED" main; then
-  echo "::error::luci-app-squishybird 源码拉取失败"
-  exit 1
-fi
-if [ -f "$SQUISHY_FEED/luci-app-squishybird/Makefile" ]; then
-  if ! grep -q 'src-link squishybird ' feeds.conf.default; then
-    echo "src-link squishybird $SQUISHY_FEED" >> feeds.conf.default
-    echo "✅ 已追加 Squishy Bird feed: squishybird"
-  fi
-else
-  echo "::error::$SQUISHY_FEED/luci-app-squishybird/Makefile 不存在"
-  exit 1
-fi
-
-# ---------------------------------------------------------
 # 插件开关
 # ---------------------------------------------------------
 ADD_GECOOSAC=true       # gecoosac + luci-app-gecoosac：集客 AC 控制器（JS 增强版）
