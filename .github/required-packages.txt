@@ -168,7 +168,7 @@ luci-app-pkg-installer
 # ---------------------------------------------------------------
 # Squishy Bird 小游戏（dhxdltx/luci-app-squishybird，src-link feed: squishybird）
 # ---------------------------------------------------------------
-luci-app-squishybird
+!luci-app-squishybird
 
 # ---------------------------------------------------------------
 # IPTV v2 融合套件（rtl9617c feed: luci-app-rtl9617c-iptv-v2）
